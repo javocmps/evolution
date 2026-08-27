@@ -41,6 +41,16 @@
   color: var(--tinta-media);
   max-width: 40ch;
 }
+.cabecera .encuadre {
+  font-family: var(--mono);
+  font-size: var(--t-cap);
+  line-height: 1.72;
+  color: var(--tinta-suave);
+  max-width: 52ch;
+  margin-top: 22px;
+  padding-left: 14px;
+  border-left: 1px solid var(--raya-tenue);
+}
 .cabecera .sello-tapa {
   grid-column: 1;
   grid-row: 1;
@@ -386,7 +396,17 @@
   .parada { grid-template-columns: var(--riel) repeat(6, minmax(0, 1fr)); }
   .p-a .estampa, .p-b .estampa, .p-c .estampa, .p-d .estampa { grid-column: 2 / span 6; }
   .p-a .pie, .p-b .pie, .p-c .pie, .p-d .pie { grid-column: 2 / span 6; margin-top: 18px; max-width: none; }
-  .cabecera .sello-tapa { display: none; }
+  .cabecera .encuadre {
+  font-family: var(--mono);
+  font-size: var(--t-cap);
+  line-height: 1.72;
+  color: var(--tinta-suave);
+  max-width: 52ch;
+  margin-top: 22px;
+  padding-left: 14px;
+  border-left: 1px solid var(--raya-tenue);
+}
+.cabecera .sello-tapa { display: none; }
   .regla-caja, .filtros { max-width: none; }
 }
 @media (max-width: 560px) {
