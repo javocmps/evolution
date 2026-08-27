@@ -39,7 +39,37 @@ window.Ink = (function () {
     };
   }
 
-  /* --- pasada de tinta sobre una máscara ya dibujada en negro ------ */
+  /* --- pasada de tinta sobre una máscara ya dibujada en negro ------
+     Sólo se recorren los bloques donde hay algo que entintar: en un
+     sello medio, la mitad del lienzo es papel limpio y no hace falta
+     preguntarle nada al ruido.                                        */
+  const BLQ = 16;
+
+  function ocupacion(src, W, H) {
+    const bw = Math.ceil(W / BLQ), bh = Math.ceil(H / BLQ);
+    const a = new Uint8Array(bw * bh);
+    for (let y = 0; y < H; y++) {
+      const by = (y / BLQ) | 0;
+      for (let x = 0; x < W; x++) {
+        if (src[y * W + x]) a[by * bw + ((x / BLQ) | 0)] = 1;
+      }
+    }
+    /* se ensancha un bloque: el contorno se desplaza al tallar */
+    const b = new Uint8Array(bw * bh);
+    for (let j = 0; j < bh; j++) {
+      for (let i = 0; i < bw; i++) {
+        if (!a[j * bw + i]) continue;
+        for (let dj = -1; dj <= 1; dj++) {
+          for (let di = -1; di <= 1; di++) {
+            const jj = j + dj, ii = i + di;
+            if (jj >= 0 && jj < bh && ii >= 0 && ii < bw) b[jj * bw + ii] = 1;
+          }
+        }
+      }
+    }
+    return { b, bw, bh };
+  }
+
   function bite(img, W, H, f, opt) {
     const d = img.data;
     const src = new Uint8Array(W * H);
@@ -49,33 +79,40 @@ window.Ink = (function () {
     const ampA = opt.carve * SS, ampB = opt.nick * SS;
     const seed = opt.seed | 0;
     const iW = 1 / W, iH = 1 / H;
+    const oc = ocupacion(src, W, H);
 
-    for (let y = 0; y < H; y++) {
-      const v = y * iH;
-      for (let x = 0; x < W; x++) {
-        const u = x * iW;
-        /* el contorno se desplaza: la goma nunca se cortó recta */
-        const wx = (f.xa.at(u, v) - 0.5) * ampA + (f.xb.at(u, v) - 0.5) * ampB +
-                   (f.xc.at(u, v) - 0.5) * ampB * 0.55;
-        const wy = (f.ya.at(u, v) - 0.5) * ampA + (f.yb.at(u, v) - 0.5) * ampB +
-                   (f.yc.at(u, v) - 0.5) * ampB * 0.55;
-        const sx = (x + wx) | 0, sy = (y + wy) | 0;
-        if (sx < 0 || sy < 0 || sx >= W || sy >= H) continue;
-        const a = src[sy * W + sx];
-        if (a === 0) continue;
+    for (let bj = 0; bj < oc.bh; bj++) {
+      for (let bi = 0; bi < oc.bw; bi++) {
+        if (!oc.b[bj * oc.bw + bi]) continue;
+        const y1 = Math.min(H, (bj + 1) * BLQ), x1 = Math.min(W, (bi + 1) * BLQ);
+        for (let y = bj * BLQ; y < y1; y++) {
+          const v = y * iH;
+          for (let x = bi * BLQ; x < x1; x++) {
+            const u = x * iW;
+            /* el contorno se desplaza: la goma nunca se cortó recta */
+            const wx = (f.xa.at(u, v) - 0.5) * ampA + (f.xb.at(u, v) - 0.5) * ampB +
+                       (f.xc.at(u, v) - 0.5) * ampB * 0.55;
+            const wy = (f.ya.at(u, v) - 0.5) * ampA + (f.yb.at(u, v) - 0.5) * ampB +
+                       (f.yc.at(u, v) - 0.5) * ampB * 0.55;
+            const sx = (x + wx) | 0, sy = (y + wy) | 0;
+            if (sx < 0 || sy < 0 || sx >= W || sy >= H) continue;
+            const a = src[sy * W + sx];
+            if (a === 0) continue;
 
-        /* presión irregular de la mano: el centro carga y un canto levanta */
-        let cov = opt.load * (0.80 + 0.56 * f.press.at(u, v));
-        /* zonas donde la tinta se secó */
-        const dry = f.dry.at(u, v);
-        if (dry > 0.70) cov *= 1 - (dry - 0.70) * 2.9;
-        /* picaduras de la goma */
-        const pit = f.pit.at(u, v);
-        if (pit > 0.87) cov *= 0.35;
-        /* grano: un valor por píxel, sin suavizar */
-        cov *= 0.83 + 0.29 * hash2(x, y, seed);
+            /* presión irregular de la mano */
+            let cov = opt.load * (0.80 + 0.56 * f.press.at(u, v));
+            /* zonas donde la tinta se secó */
+            const dry = f.dry.at(u, v);
+            if (dry > 0.70) cov *= 1 - (dry - 0.70) * 2.9;
+            /* picaduras de la goma */
+            const pit = f.pit.at(u, v);
+            if (pit > 0.87) cov *= 0.35;
+            /* grano: un valor por píxel, sin suavizar */
+            cov *= 0.83 + 0.29 * hash2(x, y, seed);
 
-        out[y * W + x] = (a / 255) * cov > 0.5 ? 255 : 0;
+            out[y * W + x] = (a / 255) * cov > 0.5 ? 255 : 0;
+          }
+        }
       }
     }
 
@@ -175,8 +212,13 @@ window.Ink = (function () {
     const wctx = work.getContext('2d', { willReadFrequently: true });
     const f = fields(seed);
     const r = window.FX.rng(seed + 97);
+    const testigo = (canvas._tirada = (canvas._tirada || 0) + 1);
 
-    spec.layers.forEach((L, li) => {
+    /* cada color es una pasada aparte, y cada pasada espera al cuadro
+       siguiente: así imprimir un sello no traba el desplazamiento */
+    function pasada(li) {
+      if (canvas._tirada !== testigo) { release(work); return; }
+      const L = spec.layers[li];
       wctx.setTransform(1, 0, 0, 1, 0, 0);
       wctx.clearRect(0, 0, W, H);
       wctx.save();
@@ -192,6 +234,7 @@ window.Ink = (function () {
       wctx.strokeStyle = '#000';
       wctx.lineCap = 'round';
       wctx.lineJoin = 'round';
+      wctx.globalCompositeOperation = 'source-over';
       L.draw(wctx);
       wctx.restore();
 
@@ -209,15 +252,17 @@ window.Ink = (function () {
 
       ctx.save();
       ctx.globalCompositeOperation = li === 0 ? 'source-over' : 'multiply';
-      ctx.globalAlpha = L.alpha === undefined ? 0.94 : L.alpha;
+      const alfa = L.alpha === undefined ? 0.94 : L.alpha;
+      ctx.globalAlpha = alfa;
 
       const gimg = ghostPass(mask, W, H, f, opt);
       if (gimg) {
         wctx.setTransform(1, 0, 0, 1, 0, 0);
+        wctx.globalCompositeOperation = 'source-over';
         wctx.putImageData(gimg, 0, 0);
-        ctx.globalAlpha = (L.alpha === undefined ? 0.94 : L.alpha) * 0.5;
+        ctx.globalAlpha = alfa * 0.5;
         ctx.drawImage(work, 0, 0, canvas.width, canvas.height);
-        ctx.globalAlpha = L.alpha === undefined ? 0.94 : L.alpha;
+        ctx.globalAlpha = alfa;
       }
       wctx.setTransform(1, 0, 0, 1, 0, 0);
       wctx.putImageData(img, 0, 0);
@@ -230,9 +275,11 @@ window.Ink = (function () {
       f.yb = new NoiseField(27, seed + 113 + li * 17);
       f.dry = new NoiseField(13, seed + 59 + li * 29);
       f.press = new NoiseField(5, seed + 47 + li * 41);
-    });
 
-    release(work);
+      if (li + 1 < spec.layers.length) requestAnimationFrame(() => pasada(li + 1));
+      else release(work);
+    }
+    pasada(0);
   }
 
   return { render, medir, MM, SS };

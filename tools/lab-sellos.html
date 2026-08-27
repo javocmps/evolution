@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>lab sellos</title>
+<style>body{margin:0;background:#e9dfc6;font-family:monospace}
+.row{display:flex;gap:18px;padding:22px;flex-wrap:wrap;align-items:flex-end}
+.cell{}canvas{display:block;mix-blend-mode:multiply}
+.cap{font-size:11px;color:#3a352c;padding-top:4px}</style></head><body>
+<div class="row" id="row"></div>
+<script src="../src/js/00-util.js"></script><script src="../src/js/10-ink.js"></script>
+<script src="../src/js/20-paper.js"></script><script src="../src/js/30-forms.js"></script>
+<script src="../src/js/40-plates.js"></script><script src="../src/js/50-data.js"></script>
+<script src="../src/js/60-species.js"></script>
+<script>
+document.body.style.backgroundImage='url('+Paper.tile(7)+')';
+const INK={carbon:'#22201c',forest:'#334f39',brick:'#9c4028',ochre:'#b5872c',slate:'#4e6878',umber:'#6e5c49'};
+function ancho(s){ if(s.tipo==='lamina'||!s.talla) return 290;
+  const t=Math.max(0,Math.min(1,(s.talla-15)/105)); return Math.round(196+168*Math.sqrt(t)); }
+DATA.T.forEach((e,i)=>{
+  const d=document.createElement('div');d.className='cell';
+  const cv=document.createElement('canvas');cv.style.width=ancho(e.sello)+'px';
+  const cap=document.createElement('div');cap.className='cap';cap.textContent=e.edad+' '+e.sello.esp;
+  d.appendChild(cv);d.appendChild(cap);document.getElementById('row').appendChild(d);
+  Ink.render(cv,SP.spec(e.sello,INK,3000+i*911),3000+i*911);
+});
+</script></body></html>

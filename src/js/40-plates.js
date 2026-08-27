@@ -64,7 +64,7 @@ window.Plates = (function () {
         }
       },
       canine(ctx) { ctx.fill(path(canine, true, 0.9)); },
-      wash(ctx) { ctx.fill(wash(ox + S * 0.62, oy - S * 0.02, S * 0.30, S * 0.20, 21)); }
+      wash(ctx) { ctx.fill(wash(ox + S * 0.72, oy - S * 0.06, S * 0.19, S * 0.13, 21)); }
     };
   }
 
@@ -288,23 +288,26 @@ window.Plates = (function () {
       };
     },
 
-    /* un colmillo suelto: el final de una estrategia repetida */
+    /* un colmillo suelto sobre la mesa: el final de una estrategia repetida */
     fang() {
       const t = [[430, 170], [478, 290], [530, 412], [560, 500], [524, 512],
                  [478, 424], [438, 306], [412, 188]];
       return {
         vb: VB.slice(),
         color() {},
-        colorDraw(ctx) { ctx.fill(wash(560, 300, 70, 120, 29)); },
+        colorDraw(ctx) { ctx.fill(wash(474, 330, 52, 108, 29)); },
         key(ctx) {
           ctx.fill(line(close(t), 12, 8));
-          for (let i = 0; i < 8; i++) {
-            const u = i / 7;
-            ctx.fill(line([[432 + u * 96, 214 + u * 250], [446 + u * 96, 224 + u * 250]], 6, 3));
+          for (let i = 0; i < 7; i++) {
+            const u = 0.08 + (i / 7) * 0.86;
+            ctx.fill(line([[424 + u * 92, 208 + u * 250], [440 + u * 92, 216 + u * 250]], 6, 3));
           }
-          ctx.fill(line([[300, 552], [700, 552]], 5, 3));
+          ctx.fill(line([[290, 556], [710, 556]], 5, 3));
         },
-        accent(ctx) { ctx.fill(line([[610, 300], [676, 296]], 10, 4)); }
+        /* el filo aserrado: lo que hacía funcionar la hoja */
+        accent(ctx) {
+          ctx.fill(line([[432, 182], [480, 300], [532, 418], [554, 492]], 9, 5));
+        }
       };
     }
   };

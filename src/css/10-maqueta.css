@@ -151,6 +151,7 @@
 
 .canto {
   grid-column: 1;
+  align-self: stretch;
   font-family: var(--mono);
   font-size: var(--t-cap);
   color: var(--tinta-media);

@@ -181,20 +181,21 @@ window.Forms = (function () {
   function saber(p) {
     if (!p.saber) return null;
     const k = rig(p), m = p.muzzle, s = p.saber;
-    const f = v => 0.44 + (v - 0.44) * m;
-    const root = hx(k, f(0.30), 0.14);
-    const len = k.hD * 0.95 * s, wid = k.hD * 0.20;
+    const f = v => 0.40 + (v - 0.40) * m;
+    const root = hx(k, f(0.32), 0.06);
+    const len = k.hD * 1.02 * s, wid = k.hD * 0.155;
     const pts = [];
-    /* borde anterior */
+    /* borde anterior, casi recto */
     for (let i = 0; i <= 4; i++) {
       const t = i / 4;
-      pts.push([root[0] - wid * 0.45 + len * 0.18 * t * t, root[1] + len * t]);
+      pts.push([root[0] - wid * 0.48 + len * 0.07 * t * t, root[1] + len * t]);
     }
     pts[pts.length - 1][2] = 1;                       // punta
-    /* borde posterior de vuelta */
+    /* borde posterior, que cierra la hoja */
     for (let i = 4; i >= 0; i--) {
       const t = i / 4;
-      pts.push([root[0] + wid * (0.55 - 0.34 * t) + len * 0.18 * t * t, root[1] + len * t * 0.94]);
+      pts.push([root[0] + wid * (0.52 - 0.44 * t * t) + len * 0.07 * t * t,
+                root[1] + len * t * 0.96]);
     }
     return path(pts, true, 0.9);
   }
@@ -343,7 +344,8 @@ window.Forms = (function () {
         mouth(p).forEach(mm => ctx.fill(mm));
         if (opt.brow !== false) ctx.fill(brow(p));
         const sb = saber(p);
-        if (sb) { if (opt.saberAccent) ctx.stroke(sb); else ctx.fill(sb); }
+        if (sb) { if (opt.saberAccent) { ctx.lineWidth = lw * 0.7; ctx.stroke(sb); ctx.lineWidth = lw; }
+                  else ctx.fill(sb); }
         marks(p, seed).forEach(m => ctx.fill(m));
         if (opt.ground !== false) {
           ctx.fill(ribbon([[k.Wx - k.H * 1.05, GROUND + k.H * 0.05],

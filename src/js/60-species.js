@@ -61,8 +61,8 @@ window.SP = (function () {
 
     spelaea: { p: { H: 262, bodyL: 1.24, chestD: 0.47, flankD: 0.41, neckL: 0.40,
       headL: 0.56, headD: 0.86, muzzle: 0.86, earH: 0.08, earW: 0.09, legW: 0.150,
-      tailL: 1.15, tailW: 0.048, tailArc: -0.16, tailDrop: 0.50, tailTip: 0.10,
-      ruff: 0.18 }, marcas: 'dorsal' },
+      tailL: 1.15, tailW: 0.048, tailArc: -0.16, tailDrop: 0.50, tailTip: 0.10 },
+      marcas: 'dorsal' },
 
     montes: { p: { H: 170, bodyL: 1.26, chestD: 0.48, flankD: 0.42, tuck: 0.04,
       neckL: 0.40, headL: 0.60, headD: 0.82, muzzle: 0.74, earH: 0.15, earW: 0.13,
@@ -133,7 +133,7 @@ window.SP = (function () {
         load: 0.96, alpha: 0.90, draw: A.color },
       { ink: INK.carbon, dx: 0.18, dy: -0.12, rot: 0.32, load: 1.0, alpha: 0.95,
         draw: A.key },
-      { ink: INK.brick, dx: -0.20, dy: 0.42, rot: 0.90, load: 1.0, alpha: 0.92,
+      { ink: INK.brick, dx: -0.11, dy: 0.20, rot: 0.45, load: 1.0, alpha: 0.92,
         draw: A.accent } ] };
   }
 

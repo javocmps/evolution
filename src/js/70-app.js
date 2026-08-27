@@ -179,6 +179,12 @@
     art.appendChild(h);
     art.appendChild(el('p', 'taxon cientifico', e.taxon));
 
+    if (e.medidas) {
+      const m = el('div', 'campo');
+      m.appendChild(el('h3', null, 'Talla'));
+      m.appendChild(el('p', 'mono', e.medidas));
+      art.appendChild(m);
+    }
     [['Qué cambió', e.cambio], ['De dónde se sabe', e.evidencia]].forEach(par => {
       const c = el('div', 'campo');
       c.appendChild(el('h3', null, par[0]));
@@ -210,6 +216,14 @@
 
   /* ---------- paradas -------------------------------------------------- */
   const COLOC = ['p-a', 'p-b', 'p-c', 'p-d'];
+
+  /* El sello crece con el animal, pero la escala va comprimida: si fuera
+     exacta, el primer carnivoraforme sería una mota junto a Smilodon. */
+  function anchoSello(sello) {
+    if (sello.tipo === 'lamina' || !sello.talla) return 290;
+    const t = Math.max(0, Math.min(1, (sello.talla - 15) / 105));
+    return Math.round(196 + 168 * Math.sqrt(t));
+  }
 
   function construirParadas(cinta) {
     D.T.forEach((e, i) => {
@@ -245,8 +259,7 @@
       sec.appendChild(pie);
       cinta.appendChild(sec);
 
-      const ancho = e.sello.tipo === 'lamina' ? 290 : 340;
-      encolar(cv, s => SP.spec(e.sello, INK, s), ancho);
+      encolar(cv, s => SP.spec(e.sello, INK, s), anchoSello(e.sello));
     });
   }
 
@@ -288,7 +301,8 @@
     document.querySelectorAll('.estampa canvas, .lamina canvas, .sello-tapa canvas')
       .forEach(cv => {
         const f = cv._spec;
-        if (!f) return;
+        /* los que aún no se han impreso ya saldrán con la semilla nueva */
+        if (!f || cv.width < 10) return;
         const s = (semilla + (cv.dataset.orden | 0) * 6173) | 0;
         try { Ink.render(cv, f(s), s); } catch (err) { /* silencio */ }
       });
@@ -315,7 +329,16 @@
       if (ev.target === ev.currentTarget) cerrarFicha();
     });
     document.addEventListener('keydown', ev => {
-      if (ev.key === 'Escape' && !$('#fondo-ficha').hidden) cerrarFicha();
+      const fondo = $('#fondo-ficha');
+      if (fondo.hidden) return;
+      if (ev.key === 'Escape') { cerrarFicha(); return; }
+      if (ev.key !== 'Tab') return;
+      /* mientras la ficha está sobre la mesa, el foco no se va de ella */
+      const foco = $('#ficha').querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+      if (!foco.length) return;
+      const primero = foco[0], ultimo = foco[foco.length - 1];
+      if (ev.shiftKey && document.activeElement === primero) { ev.preventDefault(); ultimo.focus(); }
+      else if (!ev.shiftKey && document.activeElement === ultimo) { ev.preventDefault(); primero.focus(); }
     });
 
     escribirTodo();

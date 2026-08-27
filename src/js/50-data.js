@@ -28,7 +28,8 @@ window.DATA = (function () {
       cambio: 'Un par de dientes cambia de oficio. El cuarto premolar superior y el primer molar inferior dejan de machacar y pasan a cruzarse como las hojas de una tijera. Ese par carnicero —la pareja carnasial— es el rasgo que define al grupo y sigue funcionando igual, sin rediseño, cincuenta y seis millones de años después.',
       evidencia: 'Los primeros carnivoraformes aparecen en el hemisferio norte alrededor del máximo térmico del Paleoceno-Eoceno y se dispersan de Europa a Norteamérica cerca de ese límite. Los loci carnasiales (P4, m1 y dP3) son el criterio diagnóstico del grupo.',
       fuentes: ['sole2014', 'werdelin2010'],
-      sello: { tipo: 'animal', esp: 'miacido', tinta: 'umber', acento: 'diente' }
+      medidas: 'unos 15 cm a la cruz · 1–3 kg',
+      sello: { tipo: 'animal', esp: 'miacido', tinta: 'umber', acento: 'diente' , talla: 15}
     },
     {
       id: 'feliformes', ma: 50, edad: '≈50 Ma', rango: '50–40 Ma',
@@ -40,7 +41,8 @@ window.DATA = (function () {
       cambio: 'La marca de la rama felina no está en los dientes sino en el oído: la bula timpánica, la cámara ósea que envuelve el oído medio, queda dividida en dos compartimentos por un tabique. Los caniformes conservan una cámara simple. Es un detalle mínimo del cráneo, invisible en el animal vivo, y es el que permite decir de un fósil suelto de qué lado del árbol cayó.',
       evidencia: 'El registro fósil de feliformes inequívocos empieza a mediados del Eoceno; las estimaciones moleculares sitúan la separación algo antes. Ninguna de las dos ramas tenía todavía el aspecto de sus descendientes.',
       fuentes: ['werdelin2010', 'turner1997'],
-      sello: { tipo: 'animal', esp: 'feliforme', tinta: 'forest', acento: 'oido' }
+      medidas: 'talla de jineta: unos 18 cm a la cruz',
+      sello: { tipo: 'animal', esp: 'feliforme', tinta: 'forest', acento: 'oido' , talla: 18}
     },
     {
       id: 'nimravidos', ma: 40, edad: '40–23 Ma', rango: '40–23 Ma',
@@ -52,7 +54,8 @@ window.DATA = (function () {
       cambio: 'El molde del felino —cráneo corto, mordida potente, emboscada— se fabrica aquí por primera vez, en una familia aparte. Varios nimrávidos alargan además el canino superior hasta convertirlo en cuchillo. Es una de al menos cinco veces que el diente de sable aparece por separado entre los mamíferos carnívoros, sin que un linaje copie al otro.',
       evidencia: 'La familia se extingue al final del Oligoceno, hacia los 23 Ma. Los estudios de reemplazo dentario muestran convergencia incluso en los caninos de leche de nimrávidos, félidos y barbourofélidos: tres linajes distintos resolviendo el mismo problema con la misma pieza.',
       fuentes: ['barrett2021', 'anton2013'],
-      sello: { tipo: 'animal', esp: 'nimravido', tinta: 'slate', acento: 'sable' }
+      medidas: 'entre lince y leopardo: 45–70 cm a la cruz',
+      sello: { tipo: 'animal', esp: 'nimravido', tinta: 'slate', acento: 'sable' , talla: 55}
     },
     {
       id: 'proailurus', ma: 25, edad: '≈25 Ma', rango: '30–20 Ma',
@@ -64,7 +67,8 @@ window.DATA = (function () {
       cambio: 'Con Proailurus aparece el paquete que todavía llevamos en casa: uña retráctil, muñeca capaz de rotar, dedos que agarran. La uña no se saca con un músculo, se saca dejando de tirar: unos ligamentos elásticos la mantienen recogida y el animal la protrae contrayendo a la vez flexores y extensores del antebrazo. Guardada, no se gasta contra el suelo.',
       evidencia: 'Los restos mejor conocidos vienen de Saint-Gérand-le-Puy, en Francia. Algunos materiales llevan la primera aparición del género hacia los 30 Ma, lo que lo solapa con los últimos nimrávidos.',
       fuentes: ['werdelin2010', 'gonyea1975'],
-      sello: { tipo: 'animal', esp: 'proailurus', tinta: 'forest', acento: 'garra' }
+      medidas: '≈25 cm a la cruz · unos 9 kg',
+      sello: { tipo: 'animal', esp: 'proailurus', tinta: 'forest', acento: 'garra' , talla: 25}
     },
     {
       id: 'pseudaelurus', ma: 18.5, edad: '20–16 Ma', rango: '20–16 Ma',
@@ -76,7 +80,8 @@ window.DATA = (function () {
       cambio: 'Los gatos salen de Eurasia y entran en Norteamérica por el puente de Beringia, en seco. Cada bajada del nivel del mar abre el paso y cada subida lo cierra; el árbol de los félidos está lleno de estos vaivenes. De Styriofelis saldrá la subfamilia Felinae, es decir, todos los gatos vivos que no son grandes rugidores.',
       evidencia: 'Lo que antes se metía entero en el género Pseudaelurus se reparte hoy en al menos tres géneros. La entrada en Norteamérica se fecha alrededor de los 18,5 Ma.',
       fuentes: ['werdelin2010', 'turner1997'],
-      sello: { tipo: 'lamina', esp: 'bridge', tinta: 'slate', acento: true }
+      medidas: 'talla de lince: unos 45 cm a la cruz',
+      sello: { tipo: 'lamina', esp: 'bridge', tinta: 'slate', acento: true , talla: 45}
     },
     {
       id: 'bifurcacion', ma: 16, edad: '≈16 Ma', rango: '18–14 Ma',
@@ -100,7 +105,8 @@ window.DATA = (function () {
       cambio: 'El sable se hace grande. Con él cambia todo el delantero del animal: el cuello se alarga y se musculariza para acompañar el golpe de cabeza, y la mandíbula se abre mucho más que en un gato actual, porque unos caninos así necesitan sitio para pasar. Al mismo tiempo, en paralelo, los barbourofélidos —que no son félidos— construyen su propio sable.',
       evidencia: 'Machairodus se fecha entre 12,5 y 8,7 Ma. Barbourofelidae se considera grupo hermano de Felidae, y hay quien lo interpreta como la rama tardía de los nimrávidos: el mismo diseño otra vez, en otra familia.',
       fuentes: ['anton2013', 'werdelin2010'],
-      sello: { tipo: 'animal', esp: 'machairodus', tinta: 'ochre', acento: 'sable' }
+      medidas: 'talla de león: ≈100 cm a la cruz',
+      sello: { tipo: 'animal', esp: 'machairodus', tinta: 'ochre', acento: 'sable' , talla: 100}
     },
     {
       id: 'linajes', ma: 10.8, edad: '10,8–3,4 Ma', rango: '10,8–3,4 Ma',
@@ -124,7 +130,8 @@ window.DATA = (function () {
       cambio: 'Antes de este hallazgo, el fósil más antiguo de gran felino eran unos dientes de 3,6 Ma de Laetoli. Panthera blytheae empuja el origen del género casi dos millones de años atrás y lo sitúa en Asia central, en altura, no en las sabanas africanas donde se lo buscaba.',
       evidencia: 'El material se dató entre 5,95 y 4,10 Ma. En 2023 se describió además Panthera principialis a partir de los restos de Laetoli, una forma primitiva situada en la base de la evolución interna del género.',
       fuentes: ['tseng2014', 'hemmer2023'],
-      sello: { tipo: 'animal', esp: 'blytheae', tinta: 'slate', acento: 'ojo' }
+      medidas: 'talla de pantera nebulosa: ≈45 cm a la cruz',
+      sello: { tipo: 'animal', esp: 'blytheae', tinta: 'slate', acento: 'ojo' , talla: 45}
     },
     {
       id: 'homotherium', ma: 4, edad: '4 Ma – 12 ka', rango: '4 Ma – 12 ka',
@@ -136,7 +143,8 @@ window.DATA = (function () {
       cambio: 'La otra manera de ser diente de sable: en vez de emboscar, perseguir. Homotherium tiene proporciones de corredor de fondo y un sable de cimitarra, ancho y serrado, hecho para cortar en carrera más que para clavar desde quieto. Ocupa cuatro continentes y aguanta hasta el final del Pleistoceno.',
       evidencia: 'En Norteamérica el género sobrevive hasta hace unos 12.000 años. Los mitogenomas antiguos sitúan la separación entre las líneas de Homotherium y Smilodon muy atrás, coherente con dos estrategias independientes desde el principio.',
       fuentes: ['paijmans2017', 'anton2013'],
-      sello: { tipo: 'animal', esp: 'homotherium', tinta: 'umber', acento: 'sable' }
+      medidas: '≈110 cm a la cruz · 150–200 kg',
+      sello: { tipo: 'animal', esp: 'homotherium', tinta: 'umber', acento: 'sable' , talla: 110}
     },
     {
       id: 'intercambio', ma: 3, edad: '≈3 Ma', rango: '3,0–2,5 Ma',
@@ -148,7 +156,8 @@ window.DATA = (function () {
       cambio: 'El linaje del ocelote se reparte el nuevo territorio en tallas: ocelote, margay, gato de Geoffroy, güiña, tigrillo. Es una radiación por tamaño y por altura de caza —suelo, sotobosque, copas— más que por dieta, y produce el conjunto de gatos pequeños más diverso del continente.',
       evidencia: 'La entrada acompaña al gran intercambio biótico americano. La güiña (Leopardus guigna), del bosque templado de Chile y Argentina, es hoy uno de los félidos de menor distribución del mundo.',
       fuentes: ['johnson2006', 'werdelin2010'],
-      sello: { tipo: 'animal', esp: 'ocelote', tinta: 'brick', acento: 'ojo' }
+      medidas: 'ocelote: 40–50 cm a la cruz · 8–16 kg',
+      sello: { tipo: 'animal', esp: 'ocelote', tinta: 'brick', acento: 'ojo' , talla: 45}
     },
     {
       id: 'smilodon', ma: 2.5, edad: '2,5 Ma – 10 ka', rango: '2,5 Ma – 10 ka',
@@ -160,7 +169,8 @@ window.DATA = (function () {
       cambio: 'Un canino de veinte centímetros y sección de hoja se rompe si la presa se mueve. Smilodon resuelve el problema por delante del diente: agarra y clava a la presa contra el suelo con unos brazos desproporcionados y sólo entonces muerde, en la garganta, una vez. La mordida no es especialmente fuerte —lo es menos que la de un león—, porque la fuerza la ponen las manos.',
       evidencia: 'Las especies americanas se extinguen hace unos 10.000 años. Los mitogenomas antiguos confirman que Smilodon y Homotherium son ramas profundamente separadas dentro de los dientes de sable.',
       fuentes: ['paijmans2017', 'anton2013'],
-      sello: { tipo: 'animal', esp: 'smilodon', tinta: 'ochre', acento: 'sable' }
+      medidas: 'Smilodon fatalis: ≈100 cm a la cruz · 160–280 kg',
+      sello: { tipo: 'animal', esp: 'smilodon', tinta: 'ochre', acento: 'sable' , talla: 100}
     },
     {
       id: 'acinonyx', ma: 2, edad: '≈2 Ma', rango: '6,7–2 Ma',
@@ -172,7 +182,8 @@ window.DATA = (function () {
       cambio: 'El guepardo deshace la marca de la casa: sus uñas ya no se guardan del todo. Al ir siempre fuera se desafilan, pero agarran el suelo como clavos de zapatilla. Con ellas cambian las falanges, los ligamentos interfalángicos, las almohadillas —acanaladas, no lisas— y las vías respiratorias, ensanchadas para meter aire a más de ochenta kilómetros por hora. Es la excepción que confirma para qué sirve la regla.',
       evidencia: 'El linaje del puma —puma, yaguarundí y guepardo— se separa hacia 6,7 Ma; la forma moderna del guepardo se reconoce en el Pleistoceno inicial. La pérdida de retractilidad se interpreta como relajación de la presión selectiva que protegía el filo de la uña.',
       fuentes: ['gonyea1975', 'johnson2006'],
-      sello: { tipo: 'animal', esp: 'guepardo', tinta: 'umber', acento: 'garra' }
+      medidas: '70–90 cm a la cruz · 35–65 kg',
+      sello: { tipo: 'animal', esp: 'guepardo', tinta: 'umber', acento: 'garra' , talla: 80}
     },
     {
       id: 'spelaea', ma: 0.5, edad: '600–12 ka', rango: '600–12 ka',
@@ -184,7 +195,8 @@ window.DATA = (function () {
       cambio: 'El género Panthera aprovecha los ciclos glaciales para repartirse el mundo. El león de las cavernas no es una variedad del león africano sino una rama propia, adaptada al frío, que convive con los humanos del Paleolítico y desaparece con el resto de la megafauna.',
       evidencia: 'Los paneles de Chauvet muestran cabezas de estos leones dibujadas del natural, sin melena, hace unos 32.000 años. El ADN antiguo confirma que forman un linaje separado del de Panthera leo.',
       fuentes: ['barnett2016', 'turner1997'],
-      sello: { tipo: 'animal', esp: 'spelaea', tinta: 'ochre', acento: 'ojo' }
+      medidas: '≈120 cm a la cruz · hasta 300 kg',
+      sello: { tipo: 'animal', esp: 'spelaea', tinta: 'ochre', acento: 'ojo' , talla: 120}
     },
     {
       id: 'extincion', ma: 0.012, edad: '≈12–10 ka', rango: '13–10 ka',
@@ -196,7 +208,7 @@ window.DATA = (function () {
       cambio: 'Los dientes de sable caen con la megafauna de la que dependían. Un depredador tan especializado necesita presas grandes y lentas; cuando esas presas se van, no hay dieta de repuesto. Los félidos que sobreviven son todos de canino cónico: los generalistas.',
       evidencia: 'La morfología de sable había aparecido de forma independiente en maqueroidinos del Eoceno, nimrávidos, barbourofélidos, félidos machairodontinos y esparasodontos sudamericanos; y mucho antes, fuera de los mamíferos, en los gorgonopsios del Pérmico. Desde hace diez mil años no ha vuelto a aparecer.',
       fuentes: ['shelbourne2025', 'paijmans2017'],
-      sello: { tipo: 'lamina', esp: 'fang', tinta: 'brick', acento: true }
+      sello: { tipo: 'lamina', esp: 'fang', tinta: 'umber', acento: true }
     },
     {
       id: 'chipre', ma: 0.0095, edad: '≈9.500 años', rango: '9.500 años',
@@ -208,7 +220,8 @@ window.DATA = (function () {
       cambio: 'Chipre es una isla: alguien llevó ese gato en barco. La convivencia entre humanos y félidos pequeños es, por lo tanto, muy anterior a la domesticación propiamente dicha. Pero eso es convivencia, no domesticación: llevar un animal a bordo no lo convierte en doméstico.',
       evidencia: 'Trabajos de 2025 basados en medidas óseas y ADN nuclear reinterpretan al gato de Chipre como un gato montés europeo (Felis silvestris) y no como un gato doméstico. La prueba más antigua se mueve, entonces, mucho más acá.',
       fuentes: ['vigne2004', 'science2025'],
-      sello: { tipo: 'animal', esp: 'montes', tinta: 'slate', acento: 'ojo' }
+      medidas: '≈35 cm a la cruz · 4–8 kg',
+      sello: { tipo: 'animal', esp: 'montes', tinta: 'slate', acento: 'ojo' , talla: 35}
     },
     {
       id: 'domestico', ma: 0.002, edad: '≈2.000 años', rango: '1er milenio a. C. – s. I d. C.',
@@ -220,7 +233,8 @@ window.DATA = (function () {
       cambio: 'La domesticación del gato no encaja en el relato habitual del granero y los ratones. El análisis de decenas de genomas antiguos y modernos apunta a dos expansiones desde el norte de África durante el primer milenio antes de nuestra era, y la segunda es la que forma el acervo genético del gato actual. En Europa, los primeros individuos que se agrupan genéticamente con los domésticos aparecen recién en el siglo I de nuestra era.',
       evidencia: 'Ochenta y siete genomas antiguos y modernos. La subespecie de origen es Felis lybica lybica. El proceso parece cultural antes que agrícola, ligado al papel del gato en varias sociedades del norte de África.',
       fuentes: ['science2025', 'ottoni2017'],
-      sello: { tipo: 'animal', esp: 'domestico', tinta: 'umber', acento: 'ojo' }
+      medidas: '≈25 cm a la cruz · 3–5 kg',
+      sello: { tipo: 'animal', esp: 'domestico', tinta: 'umber', acento: 'ojo' , talla: 25}
     },
     {
       id: 'hoy', ma: 0, edad: 'hoy', rango: 'presente',
@@ -232,6 +246,7 @@ window.DATA = (function () {
       cambio: 'Ningún félido puede dejar la carne. El gen del receptor del sabor dulce, Tas1r2, está roto en todos los que se han examinado —gato, tigre, guepardo— por una deleción de 247 pares de bases y varios codones de parada. Con la carne asegurada durante cincuenta millones de años, la maquinaria de detectar azúcares vegetales dejó de mantenerse y se degradó. La especialización tiene fecha de caducidad escrita en el genoma.',
       evidencia: 'La pseudogenización de Tas1r2 se ha encontrado además, de forma independiente, en al menos siete carnívoros no félidos de dieta exclusivamente cárnica. Cerca de dos tercios de las especies de la familia figuran hoy como amenazadas o casi amenazadas.',
       fuentes: ['li2005', 'iucn'],
+      medidas: 'del gato herrumbroso (1 kg) al tigre (hasta 300 kg)',
       sello: { tipo: 'lamina', esp: 'track', tinta: 'carbon', acento: true }
     }
   ];
