@@ -1,0 +1,69 @@
+<title>Cuaderno Felidae</title>
+<style>/*@css*/</style>
+
+<canvas id="desgaste" aria-hidden="true"></canvas>
+
+<div class="hoja">
+  <header class="cabecera">
+    <div class="sello-tapa">
+      <canvas id="sello-tapa" role="img" aria-label="Sello de una huella de felino"></canvas>
+    </div>
+    <div class="tapa">
+      <p class="cuaderno tw">Cuaderno de campo · Felidae</p>
+      <h1 class="tw">Cincuenta y seis millones de años de gatos</h1>
+      <p class="bajada">Dieciocho paradas entre el primer carnívoro con dientes de tijera
+        y el gato que duerme en el sofá. En cada sello, la mancha roja señala la pieza del
+        cuerpo que cambió en esa parada.</p>
+    </div>
+
+    <div class="regla-caja" id="regla-caja">
+      <p class="rotulo tw">La escala, sin corregir</p>
+      <div id="regla-hueco"></div>
+      <p class="regla-pie">Esta regla está a escala real. Las últimas ocho paradas —desde que
+        los gatos bajaron a Sudamérica hasta hoy— caben en el siete por ciento final. Más
+        abajo, en cambio, cada parada ocupa el mismo papel que las demás: el cuaderno reparte
+        el sitio según lo que hay que contar, no según los años transcurridos.</p>
+    </div>
+
+    <div class="filtros" id="filtros"></div>
+  </header>
+
+  <main class="cinta" id="cinta"></main>
+
+  <section class="laminas">
+    <p class="rotulo-seccion rotulo tw">Láminas</p>
+    <div class="cuerpo">
+      <p class="intro">Cuatro piezas del cuerpo, dibujadas aparte. Explican casi todo lo demás:
+        cómo corta un carnívoro, por qué su uña no se gasta, cuánta luz junta su ojo y qué
+        precio paga un cráneo por llevar un cuchillo.</p>
+      <div class="rejilla-laminas" id="rejilla-laminas"></div>
+    </div>
+  </section>
+
+  <section class="fuentes">
+    <p class="rotulo-seccion rotulo tw">Fuentes</p>
+    <div class="cuerpo">
+      <p class="intro">Las fechas siguen los trabajos citados. Donde los métodos no coinciden
+        —y en esta familia pasa a menudo entre el fósil y el reloj molecular— se da el rango
+        y no un número redondo.</p>
+      <ol id="lista-fuentes"></ol>
+    </div>
+  </section>
+
+  <footer class="cierre">
+    <div class="cuerpo">
+      <p class="nota-final">Los sellos se tallan y se imprimen aquí mismo: no hay ninguna
+        imagen cargada, sólo geometría, ruido y tinta mal repartida. Por eso cada visita sale
+        distinta —otro registro, otra presión, otras faltas de tinta—, igual que dos golpes
+        seguidos del mismo taco de goma.</p>
+      <button id="rehacer" class="rehacer tw" type="button">volver a estampar</button>
+    </div>
+  </footer>
+</div>
+
+<div class="fondo-ficha" id="fondo-ficha" hidden role="dialog" aria-modal="true"
+     aria-labelledby="titulo-ficha">
+  <article class="ficha" id="ficha"></article>
+</div>
+
+<script>/*@js*/</script>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>lab plates</title>
+<style>body{margin:0;background:#e9dfc6;font-family:monospace}
+.row{display:flex;gap:14px;padding:20px;flex-wrap:wrap}
+.cell{width:380px}canvas{display:block;width:380px;mix-blend-mode:multiply}
+.cap{font-size:12px;color:#3a352c}</style></head><body>
+<div class="row" id="row"></div>
+<script src="../src/js/00-util.js"></script><script src="../src/js/10-ink.js"></script>
+<script src="../src/js/20-paper.js"></script><script src="../src/js/30-forms.js"></script>
+<script src="../src/js/40-plates.js"></script>
+<script>
+document.body.style.backgroundImage='url('+Paper.tile(7)+')';
+const INK={carbon:'#22201c',forest:'#334f39',brick:'#9c4028',ochre:'#b5872c',slate:'#4e6878',umber:'#6e5c49'};
+Plates.list().forEach((n,i)=>{
+  const Pl=Plates.make(n);
+  const d=document.createElement('div');d.className='cell';
+  const cv=document.createElement('canvas');cv.style.width='380px';
+  const cap=document.createElement('div');cap.className='cap';cap.textContent=n;
+  d.appendChild(cv);d.appendChild(cap);document.getElementById('row').appendChild(d);
+  Ink.render(cv,{vb:Pl.vb,layers:[
+    {ink:INK.ochre,dx:-0.5,dy:0.4,rot:-0.7,load:0.86,alpha:0.62,draw:Pl.color},
+    {ink:INK.carbon,dx:0.15,dy:-0.1,rot:0.3,load:1.0,alpha:0.95,draw:Pl.key},
+    {ink:INK.brick,dx:-0.25,dy:0.45,rot:0.9,load:1.0,alpha:0.9,draw:Pl.accent}]},7000+i*137);
+});
+</script></body></html>

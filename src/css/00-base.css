@@ -1,0 +1,101 @@
+/* ------------------------------------------------------------------
+   Cuaderno Felidae — base
+   Una sola atmósfera: papel viejo bajo luz de tarde. La página no
+   cambia de tema porque el papel no cambia de color; por eso todos los
+   colores se declaran aquí, explícitos, y el fondo se pinta siempre.
+   ------------------------------------------------------------------ */
+:root {
+  --papel: #e9dfc6;
+  --papel-hondo: #ddd0b2;
+  --carbon: #22201c;
+  --umber: #6e5c49;
+  --slate: #4e6878;
+  --forest: #334f39;
+  --brick: #9c4028;
+  --ochre: #b5872c;
+
+  --tinta: #2b2620;
+  --tinta-media: #564c3e;
+  --tinta-suave: #7a6c58;
+  --raya: rgba(60, 50, 36, 0.30);
+  --raya-tenue: rgba(60, 50, 36, 0.16);
+
+  --mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --serif: "Spectral", Georgia, "Times New Roman", serif;
+
+  --t-micro: 0.688rem;
+  --t-cap: 0.781rem;
+  --t-body: 0.969rem;
+  --t-lead: 1.063rem;
+  --t-h2: 1.188rem;
+  --t-h1: 1.875rem;
+
+  --col: 1120px;
+  --riel: 116px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--papel);
+  background-repeat: repeat;
+  color: var(--tinta);
+  font-family: var(--serif);
+  font-size: var(--t-body);
+  line-height: 1.66;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+#desgaste {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 3;
+}
+
+::selection { background: rgba(155, 64, 40, 0.20); }
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--brick);
+  outline-offset: 3px;
+}
+
+p { margin: 0 0 0.9em; }
+h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+i, em, .cientifico { font-style: italic; }
+
+/* --- máquina de escribir: golpe desigual, tinta desigual --------- */
+.tw { font-family: var(--mono); }
+.tw span { display: inline-block; }
+.tw .palabra { white-space: nowrap; }
+.tw .flojo { opacity: 0.55; }
+.tw .doble { text-shadow: 0.6px 0.4px 0 currentColor; opacity: 0.92; }
+
+.mono { font-family: var(--mono); }
+
+.rotulo {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

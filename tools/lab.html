@@ -1,0 +1,79 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>lab</title>
+<style>
+ body{margin:0;background:#e9dfc6;font-family:monospace}
+ .row{display:flex;gap:10px;padding:20px;flex-wrap:wrap;align-items:flex-start}
+ .cell{width:300px}
+ canvas{display:block;width:300px;mix-blend-mode:multiply}
+ .cap{font-size:11px;color:#3a352c;padding-top:2px}
+</style></head><body>
+<div class="row" id="row"></div>
+<script src="../src/js/00-util.js"></script>
+<script src="../src/js/10-ink.js"></script>
+<script src="../src/js/20-paper.js"></script>
+<script src="../src/js/30-forms.js"></script>
+<script src="../src/js/40-plates.js"></script>
+<script>
+document.body.style.backgroundImage='url('+Paper.tile(7)+')';
+const INK={carbon:'#22201c',forest:'#334f39',brick:'#9c4028',ochre:'#b5872c',slate:'#4e6878',umber:'#6e5c49'};
+const F=Forms;
+const specs=[
+ ['carnivoraforme 56 Ma', F.P({H:130,Wx:322,hipR:1.06,bodyL:1.80,chestD:0.52,flankD:0.46,tuck:0.02,
+    backArc:0.04,neckL:0.38,headRise:-0.02,headAng:10,headL:0.68,headD:0.64,muzzle:1.55,
+    earH:0.11,earW:0.10,legW:0.150,tailL:1.9,tailW:0.075,tailArc:-0.10,tailDrop:0.24}),
+    {marks:'dorsal'}, INK.umber],
+ ['nimrávido 35 Ma', F.P({H:228,bodyL:1.08,chestD:0.52,flankD:0.44,tuck:0.05,neckL:0.38,
+    headL:0.58,headD:0.88,muzzle:0.90,earH:0.08,earW:0.10,legW:0.150,tailL:0.55,
+    tailW:0.10,tailArc:-0.04,tailDrop:0.5,saber:0.95}), {marks:'spots'}, INK.slate],
+ ['Proailurus 25 Ma', F.P({H:162,bodyL:1.52,chestD:0.48,flankD:0.42,tuck:0.03,backArc:0.03,
+    neckL:0.40,headL:0.62,headD:0.74,muzzle:1.2,earH:0.13,earW:0.11,legW:0.130,tailL:1.85,
+    tailW:0.072,tailArc:-0.16,tailDrop:0.22}), {marks:'spots'}, INK.forest],
+ ['Smilodon 1 Ma', F.P({H:262,bodyL:1.02,hipR:0.86,chestD:0.55,flankD:0.44,tuck:0.06,backArc:0.06,
+    neckL:0.36,headRise:0.05,headAng:8,headL:0.58,headD:0.92,muzzle:0.86,flange:1,earH:0.07,
+    earW:0.09,legW:0.175,foreS:1.14,tailL:0.40,tailW:0.11,tailArc:-0.02,tailDrop:0.5,saber:1.3}),
+    {marks:'none'}, INK.ochre],
+ ['león', F.P({H:256,bodyL:1.24,chestD:0.46,flankD:0.40,neckL:0.42,headL:0.40,headD:0.80,
+    muzzle:0.88,earH:0.07,earW:0.08,legW:0.140,tailL:1.25,tailW:0.050,tailArc:-0.18,
+    tailDrop:0.5,tailTip:0.1,ruff:0.85}), {marks:'maneStrokes'}, INK.ochre],
+ ['tigre', F.P({H:254,bodyL:1.28,chestD:0.46,flankD:0.41,neckL:0.42,headL:0.42,headD:0.80,
+    muzzle:0.88,earH:0.08,earW:0.09,legW:0.148,tailL:1.30,tailW:0.068,tailArc:-0.14,
+    tailDrop:0.36}), {marks:'stripes'}, INK.brick],
+ ['guepardo 2 Ma', F.P({H:258,bodyL:1.12,hipR:1.00,chestD:0.44,flankD:0.29,tuck:0.11,backArc:0.02,
+    neckL:0.46,headRise:0.12,headAng:-4,headL:0.48,headD:0.80,muzzle:0.80,earH:0.06,earW:0.08,
+    legW:0.098,tailL:1.45,tailW:0.058,tailArc:-0.06,tailDrop:0.30}), {marks:'spots'}, INK.ochre],
+ ['gato doméstico', F.P({H:176,bodyL:1.30,chestD:0.46,flankD:0.40,tuck:0.05,neckL:0.38,
+    headL:0.62,headD:0.82,muzzle:0.70,earH:0.18,earW:0.15,legW:0.118,tailL:1.45,tailW:0.060,
+    tailArc:-0.26,tailDrop:0.14}), {marks:'stripes'}, INK.umber]
+];
+const row=document.getElementById('row');
+specs.forEach((s,i)=>{
+  const A=F.animal(s[1],s[2]);
+  const spec={vb:A.vb,layers:[
+    {ink:s[3],dx:-0.4,dy:0.3,rot:-0.8,load:0.96,alpha:0.9,draw:A.color},
+    {ink:INK.carbon,dx:0.2,dy:-0.15,rot:0.35,load:1.0,alpha:0.95,draw:A.key},
+    {ink:INK.brick,dx:-0.15,dy:0.35,rot:0.8,load:1.0,alpha:0.92,draw:A.accent}]};
+  const d=document.createElement('div');d.className='cell';
+  const cv=document.createElement('canvas');cv.style.width='300px';
+  const cap=document.createElement('div');cap.className='cap';cap.textContent=s[0];
+  d.appendChild(cv);d.appendChild(cap);row.appendChild(d);
+  Ink.render(cv,spec,4000+i*211);
+});
+Plates.list().forEach((n,i)=>{
+  const Pl=Plates.make(n,INK);
+  const d=document.createElement('div');d.className='cell';
+  const cv=document.createElement('canvas');cv.style.width='300px';
+  const cap=document.createElement('div');cap.className='cap';cap.textContent=n;
+  d.appendChild(cv);d.appendChild(cap);document.getElementById('row').appendChild(d);
+  Ink.render(cv,{vb:Pl.vb,layers:[
+    {ink:INK.slate,dx:-0.45,dy:0.35,rot:-0.7,load:0.9,alpha:0.72,draw:Pl.color},
+    {ink:INK.carbon,dx:0.15,dy:-0.1,rot:0.3,load:1.0,alpha:0.95,draw:Pl.key},
+    {ink:INK.brick,dx:-0.2,dy:0.4,rot:0.9,load:1.0,alpha:0.92,draw:Pl.accent}]},7000+i*137);
+});
+// una tirada grande para revisar la cabeza de cerca
+const big=document.createElement('div');big.className='cell';big.style.width='760px';
+const bc=document.createElement('canvas');bc.style.width='760px';big.appendChild(bc);
+document.getElementById('row').appendChild(big);
+const BA=F.animal(specs[5][1],specs[5][2]);
+Ink.render(bc,{vb:BA.vb,layers:[
+  {ink:specs[5][3],dx:-0.4,dy:0.3,rot:-0.8,load:0.96,alpha:0.9,draw:BA.color},
+  {ink:INK.carbon,dx:0.2,dy:-0.15,rot:0.35,load:1.0,alpha:0.95,draw:BA.key}]},991);
+</script></body></html>
